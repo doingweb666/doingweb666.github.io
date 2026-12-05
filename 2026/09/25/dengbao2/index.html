@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>【课后作业】等保2.0 的理解 // doing</title>
+<meta name="description" content="从 1994 年条例到 GB/T 22239-2019：等保2.0 的五级划分、一个中心三重防护、五个规定动作，以及它作为「最低基线」的真实边界。">
+<meta name="author" content="doing">
+<meta name="theme-color" content="#04070f">
+<meta name="color-scheme" content="dark">
+<meta name="keywords" content="网络安全, 渗透测试, CTF, doing">
+<meta name="generator" content="Hexo">
+<link rel="canonical" href="https://doingweb666.github.io/2026/09/25/dengbao2/">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="【课后作业】等保2.0 的理解 // doing">
+<meta property="og:description" content="从 1994 年条例到 GB/T 22239-2019：等保2.0 的五级划分、一个中心三重防护、五个规定动作，以及它作为「最低基线」的真实边界。">
+<meta property="og:url" content="https://doingweb666.github.io/2026/09/25/dengbao2/">
+<meta property="og:site_name" content="doing">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="【课后作业】等保2.0 的理解 // doing">
+<meta name="twitter:description" content="从 1994 年条例到 GB/T 22239-2019：等保2.0 的五级划分、一个中心三重防护、五个规定动作，以及它作为「最低基线」的真实边界。">
+
+<link rel="stylesheet" href="/css/style.css">
+
+<script>document.documentElement.className += ' js';</script>
+
+</head>
+<body class="post-page">
+  <canvas id="matrix" class="matrix" aria-hidden="true"
+    data-enabled="true"
+    data-opacity="0.2"
+    data-font-size="16"
+    data-speed="1"></canvas>
+
+  <div class="crt" aria-hidden="true">
+    <div class="crt__scanlines"></div>
+    <div class="crt__vignette"></div>
+  </div>
+
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  
+<header class="site-header" id="top">
+  <div class="shell header__inner">
+    <a class="brand" href="/" aria-label="doing 首页">
+      <span class="brand__prompt" aria-hidden="true">root@doing:~#</span>
+      <span class="brand__name">doing</span>
+      <span class="brand__caret" aria-hidden="true"></span>
+    </a>
+
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      
+        <a class="site-nav__link"
+           href="/"
+           >
+          <span class="site-nav__marker" aria-hidden="true">./</span>home
+        </a>
+      
+        <a class="site-nav__link"
+           href="/archives/"
+           >
+          <span class="site-nav__marker" aria-hidden="true">./</span>archives
+        </a>
+      
+        <a class="site-nav__link"
+           href="/tags/"
+           >
+          <span class="site-nav__marker" aria-hidden="true">./</span>tags
+        </a>
+      
+    </nav>
+  </div>
+</header>
+
+
+  <main class="main" id="main">
+    
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<article class="post">
+  <header class="post__head">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="/">~</a>
+      <span class="crumbs__sep" aria-hidden="true">/</span>
+      <a href="/archives/">posts</a>
+      <span class="crumbs__sep" aria-hidden="true">/</span>
+      <span class="crumbs__here">dengbao2</span>
+    </nav>
+
+    <h1 class="post__title glitch" data-text="【课后作业】等保2.0 的理解">【课后作业】等保2.0 的理解</h1>
+
+    <div class="post__meta">
+      <span class="post__meta-item"><span class="post__meta-key">date</span> <time datetime="2026-09-25T13:00:00.000Z">2026-09-25</time></span>
+      <span class="meta-dot" aria-hidden="true">•</span>
+      <span class="post__meta-item"><span class="post__meta-key">read</span> 8 min</span>
+      
+      <span class="meta-dot" aria-hidden="true">•</span>
+      <span class="post__meta-item"><span class="post__meta-key">dir</span> <a href="/categories/%E5%AE%89%E5%85%A8%E5%90%88%E8%A7%84/">安全合规</a></span>
+      
+      
+      <span class="post__meta-tags">
+        
+        <a class="tag" href="/tags/%E7%AD%89%E4%BF%9D2-0/">#等保2.0</a>
+        
+        <a class="tag" href="/tags/%E7%AD%89%E7%BA%A7%E4%BF%9D%E6%8A%A4/">#等级保护</a>
+        
+        <a class="tag" href="/tags/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E6%B3%95/">#网络安全法</a>
+        
+      </span>
+      
+    </div>
+  </header>
+
+  <div class="post__layout has-toc">
+    <div class="file">
+      <div class="file__bar">
+        <span class="file__name"><span class="file__path" aria-hidden="true">~/posts/</span>dengbao2.md</span>
+        <span class="file__mode" title="只读文件">READ-ONLY</span>
+      </div>
+      <div class="file__body prose" id="post-content">
+        <p>等保容易被两个极端误解：要么当成「买一堆设备换一张证书」，要么当成「乙方的事，跟技术无关」。</p>
+<p>这两种看法都漏掉了同一件事——<strong>它是一套运行了三十年的制度，不是一个产品清单</strong>。下面按时间线、分级、技术框架、落地动作四个面，把这道题答完整。</p>
+<h2 id="📜-从-1-0-到-2-0：一条三十年的时间线"><a href="#📜-从-1-0-到-2-0：一条三十年的时间线" class="headerlink" title="📜 从 1.0 到 2.0：一条三十年的时间线"></a>📜 从 1.0 到 2.0：一条三十年的时间线</h2><p>制度的每一次修订，都是被现实推着走的。时间线本身就是理解它的钥匙：</p>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>事件</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1994</td>
+<td>《计算机信息系统安全保护条例》</td>
+<td>第一部计算机安全行政法规，制度起点</td>
+</tr>
+<tr>
+<td>1999</td>
+<td>GB 17859-1999《计算机信息系统安全等级划分准则》</td>
+<td>五级划分的技术基础</td>
+</tr>
+<tr>
+<td>2003</td>
+<td>27 号文《关于加强信息安全保障工作的意见》</td>
+<td>等保上升为国家意志</td>
+</tr>
+<tr>
+<td>2007</td>
+<td>《信息安全等级保护管理办法》（公通字〔2007〕43 号）</td>
+<td>等保1.0 落地，定级备案流程成型</td>
+</tr>
+<tr>
+<td>2010</td>
+<td>等级保护测评体系建设意见</td>
+<td>有了第三方测评，制度才可验证</td>
+</tr>
+<tr>
+<td>2016</td>
+<td>《网络安全法》通过（2017-06-01 施行）</td>
+<td>第 21 条把等保写成<strong>法定义务</strong></td>
+</tr>
+<tr>
+<td>2019</td>
+<td>GB&#x2F;T 22239-2019 发布（5 月 10 日，12 月 1 日实施）</td>
+<td>等保2.0，名称改为「网络安全等级保护」</td>
+</tr>
+</tbody></table>
+<p>2019 年这次是分水岭。它把 1.0 的《信息安全技术 信息系统安全等级保护基本要求》换成《信息安全技术 网络安全等级保护基本要求》——<strong>把「信息系统」改成了「网络安全」</strong>，与《网络安全法》的措辞对齐。</p>
+<p>2.0 相对 1.0 的变化，我记成四句话：</p>
+<ul>
+<li><strong>对象变多</strong>：从「信息系统」扩到基础信息网络、云平台、大数据平台、物联网、工控系统、移动互联网络</li>
+<li><strong>名字变准</strong>：术语与《网络安全法》统一</li>
+<li><strong>要求变活</strong>：从一份固定要求，变成「安全通用要求 + 安全扩展要求」</li>
+<li><strong>结构变深</strong>：控制措施从按层次平铺，改成按纵深防御重构</li>
+</ul>
+<h2 id="🏛️-五个级别：三级是分水岭"><a href="#🏛️-五个级别：三级是分水岭" class="headerlink" title="🏛️ 五个级别：三级是分水岭"></a>🏛️ 五个级别：三级是分水岭</h2><p>等保按「受破坏后损害谁」划五级。这是定级的核心判据，也是所有后续投入的起点：</p>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>受破坏后的损害对象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一级</td>
+<td>公民、法人和其他组织的合法权益（不损害国家安全、社会秩序与公共利益）</td>
+</tr>
+<tr>
+<td>第二级</td>
+<td>公民法人权益<strong>严重</strong>损害，或社会秩序与公共利益损害</td>
+</tr>
+<tr>
+<td>第三级</td>
+<td>社会秩序与公共利益<strong>严重</strong>损害，或国家安全损害</td>
+</tr>
+<tr>
+<td>第四级</td>
+<td>社会秩序与公共利益<strong>特别严重</strong>损害，或国家安全<strong>严重</strong>损害</td>
+</tr>
+<tr>
+<td>第五级</td>
+<td>国家安全<strong>特别严重</strong>损害</td>
+</tr>
+</tbody></table>
+<p>这里有个容易混的细节：<strong>五级有两套名字</strong>。</p>
+<ul>
+<li>GB 17859 从技术角度叫：用户自主保护级、系统审计保护级、安全标记保护级、结构化保护级、访问验证保护级</li>
+<li>《管理办法》从监管强度叫：自主保护、指导保护、监督保护、强制保护、专控保护</li>
+</ul>
+<p>两套说法经常被混着用，但指向同一个东西——保护能力从「自己管好自己」逐级升级到「国家专门管控」。</p>
+<p>一级、二级在监管眼里是一般资产，三级以上才进入重要资产和关键资产的范畴。<strong>三级是那道门槛</strong>：三级以上要过测评、要每年复测、要重点监管，投入是量级差别。所以真实的定级评审会上，最常见的争论不是「够不够三级」，而是「能不能定成二级」——这不是不懂安全，是在算成本。</p>
+<h2 id="🧱-一个中心，三重防护"><a href="#🧱-一个中心，三重防护" class="headerlink" title="🧱 一个中心，三重防护"></a>🧱 一个中心，三重防护</h2><p>这是 2.0 最核心的结构变化。1.0 按物理、网络、主机、应用、数据平铺分层，容易退化成一页页「有没有买这个设备」的清单；2.0 改成纵深防御的四个面：</p>
+<ul>
+<li><strong>安全通信网络</strong>：网络架构、通信传输、可信验证</li>
+<li><strong>安全区域边界</strong>：边界防护、访问控制、入侵防范、恶意代码防范</li>
+<li><strong>安全计算环境</strong>：身份鉴别、访问控制、安全审计、入侵防范、数据完整性与保密性、数据备份恢复、剩余信息保护、个人信息保护</li>
+<li><strong>安全管理中心</strong>：系统管理、审计管理、安全管理、集中管控</li>
+</ul>
+<p>前三个是「面」，最后一个是「脑」。从外到内一层层挡，但所有控制措施要能被安全管理中心看见、调度、留痕——<strong>买一堆设备却没人管，是 2.0 明确不认的形态。</strong></p>
+<p>两个新增点值得单独拎出来：</p>
+<ul>
+<li><strong>可信验证</strong>：从通信网络一路贯穿到计算环境，要求对关键环节的启动与执行做可信校验，防的是「系统本身就被换掉了」</li>
+<li><strong>个人信息保护</strong>：三级以上在计算环境里明确要求，此后《个人信息保护法》出台，这条要求从标准条款变成了法律义务</li>
+</ul>
+<h2 id="🔄-五个规定动作"><a href="#🔄-五个规定动作" class="headerlink" title="🔄 五个规定动作"></a>🔄 五个规定动作</h2><p>制度落到地面上是五个动作，缺一个都不算完成：</p>
+<p><strong>定级 → 备案 → 安全建设整改 → 等级测评 → 监督检查</strong></p>
+<p>测评不通过就回去整改，整改完再测；监督检查贯穿全程。测评周期大致是：三级每年至少一次，四级每半年一次，二级通常两年一次。</p>
+<p>这些不是建议。《网络安全法》第 59 条写得很实在：网络运营者不履行第 21 条规定的等级保护义务，责令改正、给予警告；拒不改正或者导致危害后果的，单位罚一万到十万，直接负责的主管人员罚五千到五万；关键信息基础设施运营者罚得更重。</p>
+<p><strong>这是等保和「最佳实践」的根本区别：它有罚则。</strong></p>
+<h2 id="🧩-通用要求-扩展要求"><a href="#🧩-通用要求-扩展要求" class="headerlink" title="🧩 通用要求 + 扩展要求"></a>🧩 通用要求 + 扩展要求</h2><p>这是 2.0 的「一个标准做等保」：所有对象都用同一份通用要求，再按技术形态叠加扩展要求。</p>
+<ul>
+<li>正文里的扩展要求覆盖四类：<strong>云计算、移动互联、物联网、工业控制系统</strong></li>
+<li><strong>大数据</strong>在附录 H 里以应用场景的形式给出，属于资料性内容</li>
+</ul>
+<p>这个细节值得留意：不少科普文章把大数据和另外四类并列成「五类扩展要求」，但翻标准目录会发现正文章节只到 6.2～6.5，第六到第十章每一级都只挂这四个扩展。<strong>看原文和看二手解读，差别就在这种地方。</strong></p>
+<h2 id="💭-我的理解"><a href="#💭-我的理解" class="headerlink" title="💭 我的理解"></a>💭 我的理解</h2><p>梳理完，我对等保2.0 的判断有五条：</p>
+<ol>
+<li><strong>它是最低基线，不是能力上限。</strong> 过了三级测评只说明「该有的都有了」，不说明「打不进来」。等保管的是及格线，真实水位要靠攻防来测。</li>
+<li><strong>重心从「防住」转向「看得见」。</strong> 安全管理中心、集中管控、安全审计的权重上升——标准其实承认了「一定会有漏网的」，于是要求你得能发现它、说清它。</li>
+<li><strong>合规与攻防不是对立面。</strong> 红队的价值恰恰在于揭示「纸面合规」与「实际可被攻破」之间的差；反过来，测评项本身就是一份现成的检查清单，红队照着过一遍能省很多时间。</li>
+<li><strong>定级决定成本，所以定级是博弈。</strong> 这条解释了很多看起来不理性的甲方决策：优先满足能出报告的要求，而不是优先买最好用的产品。</li>
+<li><strong>它是一套制度设计，不是技术方案。</strong> 技术会过时，制度靠罚则和流程活着。理解了这一层，才看得懂等保为什么能持续三十年还有效。</li>
+</ol>
+<h2 id="📌-一页速查"><a href="#📌-一页速查" class="headerlink" title="📌 一页速查"></a>📌 一页速查</h2><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>现行标准</td>
+<td>GB&#x2F;T 22239-2019，2019-05-10 发布，2019-12-01 实施</td>
+</tr>
+<tr>
+<td>法律依据</td>
+<td>《网络安全法》第 21 条（义务）、第 59 条（罚则）</td>
+</tr>
+<tr>
+<td>级别</td>
+<td>一至五级，三级为监管分水岭</td>
+</tr>
+<tr>
+<td>技术框架</td>
+<td>一个中心（安全管理中心）+ 三重防护（通信网络、区域边界、计算环境）</td>
+</tr>
+<tr>
+<td>要求构成</td>
+<td>安全通用要求 + 安全扩展要求（云、移动互联、物联网、工控）</td>
+</tr>
+<tr>
+<td>落地动作</td>
+<td>定级、备案、建设整改、等级测评、监督检查</td>
+</tr>
+<tr>
+<td>测评周期</td>
+<td>三级每年、四级每半年、二级通常两年</td>
+</tr>
+</tbody></table>
+<p>一句话总结：<strong>等保2.0 回答的是「一个组织至少该做到什么程度」，而不是「怎样才攻不破」。</strong></p>
+
+      </div>
+    </div>
+
+    
+    <aside class="toc" aria-label="文章目录">
+      <p class="toc__title">// INDEX</p>
+      <nav class="toc__nav">
+        <ol class="toc-list"><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%F0%9F%93%9C-%E4%BB%8E-1-0-%E5%88%B0-2-0%EF%BC%9A%E4%B8%80%E6%9D%A1%E4%B8%89%E5%8D%81%E5%B9%B4%E7%9A%84%E6%97%B6%E9%97%B4%E7%BA%BF"><span class="toc-list-text">📜 从 1.0 到 2.0：一条三十年的时间线</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%F0%9F%8F%9B%EF%B8%8F-%E4%BA%94%E4%B8%AA%E7%BA%A7%E5%88%AB%EF%BC%9A%E4%B8%89%E7%BA%A7%E6%98%AF%E5%88%86%E6%B0%B4%E5%B2%AD"><span class="toc-list-text">🏛️ 五个级别：三级是分水岭</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%F0%9F%A7%B1-%E4%B8%80%E4%B8%AA%E4%B8%AD%E5%BF%83%EF%BC%8C%E4%B8%89%E9%87%8D%E9%98%B2%E6%8A%A4"><span class="toc-list-text">🧱 一个中心，三重防护</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%F0%9F%94%84-%E4%BA%94%E4%B8%AA%E8%A7%84%E5%AE%9A%E5%8A%A8%E4%BD%9C"><span class="toc-list-text">🔄 五个规定动作</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%F0%9F%A7%A9-%E9%80%9A%E7%94%A8%E8%A6%81%E6%B1%82-%E6%89%A9%E5%B1%95%E8%A6%81%E6%B1%82"><span class="toc-list-text">🧩 通用要求 + 扩展要求</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%F0%9F%92%AD-%E6%88%91%E7%9A%84%E7%90%86%E8%A7%A3"><span class="toc-list-text">💭 我的理解</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%F0%9F%93%8C-%E4%B8%80%E9%A1%B5%E9%80%9F%E6%9F%A5"><span class="toc-list-text">📌 一页速查</span></a></li></ol>
+      </nav>
+    </aside>
+    
+  </div>
+
+  <footer class="post__foot">
+    
+    <div class="post__tags">
+      <span class="post__tags-label" aria-hidden="true">tags:</span>
+      
+      <a class="tag" href="/tags/%E7%AD%89%E4%BF%9D2-0/">#等保2.0</a>
+      
+      <a class="tag" href="/tags/%E7%AD%89%E7%BA%A7%E4%BF%9D%E6%8A%A4/">#等级保护</a>
+      
+      <a class="tag" href="/tags/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E6%B3%95/">#网络安全法</a>
+      
+    </div>
+    
+
+    
+    <nav class="post-nav" aria-label="上一篇 / 下一篇">
+      
+      <span class="post-nav__item is-empty"><span class="post-nav__label">// EOF_PREV</span></span>
+      
+      
+      <a class="post-nav__item post-nav__item--next" href="/2026/10/20/z1-wireshark-qq-traffic/">
+        <span class="post-nav__label">NEXT <span aria-hidden="true">→</span></span>
+        <span class="post-nav__title">【课后作业】用 Wireshark 拆解 QQ 流量：UDP 还是 TCP、加不加密、文件能否还原</span>
+      </a>
+      
+    </nav>
+    
+  </footer>
+</article>
+
+  </main>
+
+  
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <p class="footer__prompt"><span class="ps1" aria-hidden="true">root@doing:~$</span> echo $SIGNATURE</p>
+        <p class="footer__signature">There is no place like 127.0.0.1.</p>
+      </div>
+
+      <div class="footer__col">
+        <p class="footer__label">// ELSEWHERE</p>
+        <a class="footer__link" href="/archives/">archives</a>
+        <a class="footer__link" href="/tags/">tags</a>
+        
+      </div>
+
+      <div class="footer__col">
+        <p class="footer__label">// SYSTEM</p>
+        <p class="footer__meta"><span>stack</span> hexo + ejs</p>
+        <p class="footer__meta"><span>uptime</span> since 2026</p>
+        <button class="matrix-toggle" id="matrix-toggle" type="button" aria-pressed="true">MATRIX: ON</button>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 <span class="footer__name">doing</span> — all packets encrypted</span>
+      <span class="footer__eof" aria-hidden="true">[ EOF ]</span>
+      <a class="footer__top-link" href="#top">cd ~ <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+
+  <button class="to-top" id="to-top" type="button" aria-label="返回顶部" title="回到顶部">↑</button>
+
+  
+<script src="/js/matrix.js"></script>
+
+
+<script src="/js/main.js"></script>
+
+
+</body>
+</html>

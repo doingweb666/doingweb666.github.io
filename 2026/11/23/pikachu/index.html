@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>【课后作业】皮卡丘靶场（Pikachu） // doing</title>
+<meta name="description" content="皮卡丘靶场做题记录：表单暴力破解、服务端与客户端验证码绕过、反射型与存储型 XSS，一关一图，做到哪记到哪。">
+<meta name="author" content="doing">
+<meta name="theme-color" content="#04070f">
+<meta name="color-scheme" content="dark">
+<meta name="keywords" content="网络安全, 渗透测试, CTF, doing">
+<meta name="generator" content="Hexo">
+<link rel="canonical" href="https://doingweb666.github.io/2026/11/23/pikachu/">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="【课后作业】皮卡丘靶场（Pikachu） // doing">
+<meta property="og:description" content="皮卡丘靶场做题记录：表单暴力破解、服务端与客户端验证码绕过、反射型与存储型 XSS，一关一图，做到哪记到哪。">
+<meta property="og:url" content="https://doingweb666.github.io/2026/11/23/pikachu/">
+<meta property="og:site_name" content="doing">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="【课后作业】皮卡丘靶场（Pikachu） // doing">
+<meta name="twitter:description" content="皮卡丘靶场做题记录：表单暴力破解、服务端与客户端验证码绕过、反射型与存储型 XSS，一关一图，做到哪记到哪。">
+
+<link rel="stylesheet" href="/css/style.css">
+
+<script>document.documentElement.className += ' js';</script>
+
+</head>
+<body class="post-page">
+  <canvas id="matrix" class="matrix" aria-hidden="true"
+    data-enabled="true"
+    data-opacity="0.2"
+    data-font-size="16"
+    data-speed="1"></canvas>
+
+  <div class="crt" aria-hidden="true">
+    <div class="crt__scanlines"></div>
+    <div class="crt__vignette"></div>
+  </div>
+
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  
+<header class="site-header" id="top">
+  <div class="shell header__inner">
+    <a class="brand" href="/" aria-label="doing 首页">
+      <span class="brand__prompt" aria-hidden="true">root@doing:~#</span>
+      <span class="brand__name">doing</span>
+      <span class="brand__caret" aria-hidden="true"></span>
+    </a>
+
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      
+        <a class="site-nav__link"
+           href="/"
+           >
+          <span class="site-nav__marker" aria-hidden="true">./</span>home
+        </a>
+      
+        <a class="site-nav__link"
+           href="/archives/"
+           >
+          <span class="site-nav__marker" aria-hidden="true">./</span>archives
+        </a>
+      
+        <a class="site-nav__link"
+           href="/tags/"
+           >
+          <span class="site-nav__marker" aria-hidden="true">./</span>tags
+        </a>
+      
+    </nav>
+  </div>
+</header>
+
+
+  <main class="main" id="main">
+    
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<article class="post">
+  <header class="post__head">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="/">~</a>
+      <span class="crumbs__sep" aria-hidden="true">/</span>
+      <a href="/archives/">posts</a>
+      <span class="crumbs__sep" aria-hidden="true">/</span>
+      <span class="crumbs__here">pikachu</span>
+    </nav>
+
+    <h1 class="post__title glitch" data-text="【课后作业】皮卡丘靶场（Pikachu）">【课后作业】皮卡丘靶场（Pikachu）</h1>
+
+    <div class="post__meta">
+      <span class="post__meta-item"><span class="post__meta-key">date</span> <time datetime="2026-11-23T12:20:00.000Z">2026-11-23</time></span>
+      <span class="meta-dot" aria-hidden="true">•</span>
+      <span class="post__meta-item"><span class="post__meta-key">read</span> 4 min</span>
+      
+      <span class="meta-dot" aria-hidden="true">•</span>
+      <span class="post__meta-item"><span class="post__meta-key">dir</span> <a href="/categories/%E6%B8%97%E9%80%8F%E5%AE%9E%E6%88%98/">渗透实战</a></span>
+      
+      
+      <span class="post__meta-tags">
+        
+        <a class="tag" href="/tags/%E7%9A%AE%E5%8D%A1%E4%B8%98%E9%9D%B6%E5%9C%BA/">#皮卡丘靶场</a>
+        
+        <a class="tag" href="/tags/%E6%9A%B4%E5%8A%9B%E7%A0%B4%E8%A7%A3/">#暴力破解</a>
+        
+        <a class="tag" href="/tags/XSS/">#XSS</a>
+        
+        <a class="tag" href="/tags/Burp-Suite/">#Burp Suite</a>
+        
+      </span>
+      
+    </div>
+  </header>
+
+  <div class="post__layout has-toc">
+    <div class="file">
+      <div class="file__bar">
+        <span class="file__name"><span class="file__path" aria-hidden="true">~/posts/</span>pikachu.md</span>
+        <span class="file__mode" title="只读文件">READ-ONLY</span>
+      </div>
+      <div class="file__body prose" id="post-content">
+        <h2 id="⚙️-实验环境"><a href="#⚙️-实验环境" class="headerlink" title="⚙️ 实验环境"></a>⚙️ 实验环境</h2><ul>
+<li>靶场：Pikachu，本地部署（<code>http://127.0.0.1</code>）</li>
+<li>工具：Burp Suite（Proxy &#x2F; Intruder &#x2F; Repeater）、Firefox 开发者工具</li>
+<li>全部操作只在本地靶场进行</li>
+</ul>
+<h2 id="💥-基于表单的暴力破解"><a href="#💥-基于表单的暴力破解" class="headerlink" title="💥 基于表单的暴力破解"></a>💥 基于表单的暴力破解</h2><p>登录框只有两个字段，没有验证码、没有错误次数限制，这种就是教科书里最该被爆破的对象：</p>
+<p><img src="/images/37f83298249bd1497e044c22c5aec140.png" alt="基于表单的暴力破解——登录表单"></p>
+<p>抓包，请求体里的 <code>password</code> 就是要下手的位置：</p>
+<p><img src="/images/8d60c630877d8c01d3cc068e9c7a7d72.png" alt="Burp 抓到的登录请求，password 字段已被选中"></p>
+<p>把 <code>password</code> 的值设为 payload 位置，挂字典跑 Intruder：</p>
+<p><img src="/images/d806f3cfa3732c7657e7589dabf603cd.png" alt="Intruder 设置爆破点，选择 password 作为 payload 位置"></p>
+<p>跑完之后就是看结果。发现有一行长度不一样，点开发现 <code>password=123456</code> 为正确密码，爆破成功：</p>
+<p><img src="/images/1ca5399960c6e1fd73c568fc4edce828.png" alt="爆破结果：payload 123456 的响应长度 35087，明显短于其他 35111"></p>
+<blockquote>
+<p>判断成功与否不用逐条读响应体，<strong>比长度</strong>就够快了：登录成功页比失败提示页短一截，一眼就能挑出来。</p>
+</blockquote>
+<h2 id="🔑-验证码绕过（on-server）"><a href="#🔑-验证码绕过（on-server）" class="headerlink" title="🔑 验证码绕过（on server）"></a>🔑 验证码绕过（on server）</h2><p>这一关多了验证码，但<strong>服务端只在页面刷新时校验一次</strong>，不校验这个 code 是否已经被用过。</p>
+<p>所以使用同一个验证码进行爆破即可——把抓到的请求原样丢进 Intruder，<code>code</code> 保持不变，只让 <code>password</code> 变：</p>
+<p><img src="/images/d5a3412bd1f6ee837a63d96daed35bf7.png" alt="请求里 code 固定不变，只有 password 参与爆破"></p>
+<p>字典跑完，响应里出现 <code>login success</code>：</p>
+<p><img src="/images/dca8745f1b771150e84fed05a9eca2b5.png" alt="同一个验证码反复提交，仍然能一路爆破到 login success"></p>
+<p>验证码真正的价值不在”有”，而在”一次性”——可以复用的验证码，等于没有验证码。</p>
+<h2 id="🖥️-验证码绕过（on-client）"><a href="#🖥️-验证码绕过（on-client）" class="headerlink" title="🖥️ 验证码绕过（on client）"></a>🖥️ 验证码绕过（on client）</h2><p>先查看源码：</p>
+<p><img src="/images/410e100df546b10854ce36bac4112caa.png" alt="查看页面源码，验证码校验逻辑写在前端"></p>
+<p>发现验证码校验都在前端，直接在浏览器禁用 JS 代码绕过验证码验证：</p>
+<p><img src="/images/a21f26973deadb6375f39d12be02dd69.png" alt="禁用 JavaScript 后，前端校验整体失效"></p>
+<p>再进行抓包爆破，成功登录：</p>
+<p><img src="/images/41365eafda6639ae9743938501e1e6ea.png" alt="绕过前端校验后重新爆破，成功登录"></p>
+<p>前端校验的定位从来不是”安全措施”，只是”用户体验”。请求一旦离开浏览器，就再没人替它把关了。</p>
+<h2 id="🎯-反射型-XSS（GET）"><a href="#🎯-反射型-XSS（GET）" class="headerlink" title="🎯 反射型 XSS（GET）"></a>🎯 反射型 XSS（GET）</h2><p>目标是一个搜索框，输入什么就原样回显在页面上：</p>
+<p><img src="/images/536e4fd896e54e301ba5ebd2153382eb.png" alt="反射型 XSS（GET）——输入框页面"></p>
+<p>先试最长的那句 payload，发现限制了输入长度。在开发者工具里找到相应 html 代码，将参数改为 100：</p>
+<p><img src="/images/2f94a9735dc3ed6b8f230d342eebffb9.png" alt="input 的 maxlength&#x3D;&quot;20&quot;，改成 100 即可突破长度限制"></p>
+<p>输入构造好的反射型 xss payload：<code>&lt;script&gt;alert(&#39;XSS&#39;)&lt;/script&gt;</code></p>
+<p><img src="/images/6c04d89acbf37e54a52c054099c1421c.png" alt="提交 payload 后弹窗"></p>
+<p>成功触发。</p>
+<p><code>maxlength</code> 是最没有意义的一种防护：它只约束了浏览器里的那个输入框，改一下属性、或者干脆用 Burp 改请求体，限制就没了。</p>
+<h2 id="📮-反射型-XSS（POST）"><a href="#📮-反射型-XSS（POST）" class="headerlink" title="📮 反射型 XSS（POST）"></a>📮 反射型 XSS（POST）</h2><p>这一关的回显从 URL 参数搬到了 POST 表单，但页面需要登录：</p>
+<p><img src="/images/effd01701f0342d336341568279a3f15.png" alt="POST 型反射 XSS 的入口需要先登录"></p>
+<p>需要登录，使用前面的 <code>admin/123456</code> 登录，成功登录，再使用上面的 payload 完成触发：</p>
+<p><img src="/images/f661c2f6f2c8cc02fb3addf6b385c932.png" alt="登录后提交同一段 payload，同样成功触发"></p>
+<p>GET 换 POST 只改变了 payload 的送达方式，没有改变”输入未过滤就回显”这个本质。</p>
+<h2 id="💾-存储型-XSS"><a href="#💾-存储型-XSS" class="headerlink" title="💾 存储型 XSS"></a>💾 存储型 XSS</h2><p>留言板是这类漏洞最典型的载体。提交 <code>&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;</code>，触发 xss：</p>
+<p><img src="/images/4279d5a398aa5009253877acb3cb89cd.png" alt="存储型 XSS：提交即弹窗"></p>
+<p>并且发现从皮卡丘别的页面切回本关时，也会触发一次，说明成功储存。</p>
+<p>这一条是存储型和反射型的分水岭：反射型只骗得动点链接的那一个人，存储型则把 payload 留在数据库里，<strong>每一个打开这个页面的人都会中招</strong>。</p>
+<h2 id="📌-速查表"><a href="#📌-速查表" class="headerlink" title="📌 速查表"></a>📌 速查表</h2><table>
+<thead>
+<tr>
+<th>关卡</th>
+<th>突破口</th>
+<th>关键动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>基于表单的暴力破解</td>
+<td>无验证码、无失败锁定</td>
+<td>Intruder 跑字典，看响应长度差异</td>
+</tr>
+<tr>
+<td>验证码绕过（on server）</td>
+<td>code 可重复使用</td>
+<td>固定同一个验证码，只爆破密码</td>
+</tr>
+<tr>
+<td>验证码绕过（on client）</td>
+<td>校验写在前端 JS</td>
+<td>禁用 JS 后重新抓包爆破</td>
+</tr>
+<tr>
+<td>反射型 XSS（GET）</td>
+<td>参数回显无过滤</td>
+<td>改 <code>maxlength</code> 后提交 script</td>
+</tr>
+<tr>
+<td>反射型 XSS（POST）</td>
+<td>表单回显无过滤</td>
+<td>先登录，再提交同一 payload</td>
+</tr>
+<tr>
+<td>存储型 XSS</td>
+<td>留言入库后原样输出</td>
+<td>切页返回仍触发，确认已持久化</td>
+</tr>
+</tbody></table>
+<p>到目前为止，能拎出来的道理其实只有两条：<strong>验证码要看服务端怎么用，不看页面上有没有</strong>；<strong>过滤要看数据落在哪里，不看输入框长什么样</strong>。</p>
+
+      </div>
+    </div>
+
+    
+    <aside class="toc" aria-label="文章目录">
+      <p class="toc__title">// INDEX</p>
+      <nav class="toc__nav">
+        <ol class="toc-list"><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%E2%9A%99%EF%B8%8F-%E5%AE%9E%E9%AA%8C%E7%8E%AF%E5%A2%83"><span class="toc-list-text">⚙️ 实验环境</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%F0%9F%92%A5-%E5%9F%BA%E4%BA%8E%E8%A1%A8%E5%8D%95%E7%9A%84%E6%9A%B4%E5%8A%9B%E7%A0%B4%E8%A7%A3"><span class="toc-list-text">💥 基于表单的暴力破解</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%F0%9F%94%91-%E9%AA%8C%E8%AF%81%E7%A0%81%E7%BB%95%E8%BF%87%EF%BC%88on-server%EF%BC%89"><span class="toc-list-text">🔑 验证码绕过（on server）</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%F0%9F%96%A5%EF%B8%8F-%E9%AA%8C%E8%AF%81%E7%A0%81%E7%BB%95%E8%BF%87%EF%BC%88on-client%EF%BC%89"><span class="toc-list-text">🖥️ 验证码绕过（on client）</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%F0%9F%8E%AF-%E5%8F%8D%E5%B0%84%E5%9E%8B-XSS%EF%BC%88GET%EF%BC%89"><span class="toc-list-text">🎯 反射型 XSS（GET）</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%F0%9F%93%AE-%E5%8F%8D%E5%B0%84%E5%9E%8B-XSS%EF%BC%88POST%EF%BC%89"><span class="toc-list-text">📮 反射型 XSS（POST）</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%F0%9F%92%BE-%E5%AD%98%E5%82%A8%E5%9E%8B-XSS"><span class="toc-list-text">💾 存储型 XSS</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%F0%9F%93%8C-%E9%80%9F%E6%9F%A5%E8%A1%A8"><span class="toc-list-text">📌 速查表</span></a></li></ol>
+      </nav>
+    </aside>
+    
+  </div>
+
+  <footer class="post__foot">
+    
+    <div class="post__tags">
+      <span class="post__tags-label" aria-hidden="true">tags:</span>
+      
+      <a class="tag" href="/tags/%E7%9A%AE%E5%8D%A1%E4%B8%98%E9%9D%B6%E5%9C%BA/">#皮卡丘靶场</a>
+      
+      <a class="tag" href="/tags/%E6%9A%B4%E5%8A%9B%E7%A0%B4%E8%A7%A3/">#暴力破解</a>
+      
+      <a class="tag" href="/tags/XSS/">#XSS</a>
+      
+      <a class="tag" href="/tags/Burp-Suite/">#Burp Suite</a>
+      
+    </div>
+    
+
+    
+    <nav class="post-nav" aria-label="上一篇 / 下一篇">
+      
+      <a class="post-nav__item post-nav__item--prev" href="/2026/11/04/msfvenom-meterpreter/">
+        <span class="post-nav__label"><span aria-hidden="true">←</span> PREV</span>
+        <span class="post-nav__title">【课后作业】msfvenom 生成被控端与 Meterpreter 远程控制</span>
+      </a>
+      
+      
+      <span class="post-nav__item is-empty post-nav__item--next"><span class="post-nav__label">// EOF_NEXT</span></span>
+      
+    </nav>
+    
+  </footer>
+</article>
+
+  </main>
+
+  
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <p class="footer__prompt"><span class="ps1" aria-hidden="true">root@doing:~$</span> echo $SIGNATURE</p>
+        <p class="footer__signature">There is no place like 127.0.0.1.</p>
+      </div>
+
+      <div class="footer__col">
+        <p class="footer__label">// ELSEWHERE</p>
+        <a class="footer__link" href="/archives/">archives</a>
+        <a class="footer__link" href="/tags/">tags</a>
+        
+      </div>
+
+      <div class="footer__col">
+        <p class="footer__label">// SYSTEM</p>
+        <p class="footer__meta"><span>stack</span> hexo + ejs</p>
+        <p class="footer__meta"><span>uptime</span> since 2026</p>
+        <button class="matrix-toggle" id="matrix-toggle" type="button" aria-pressed="true">MATRIX: ON</button>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 <span class="footer__name">doing</span> — all packets encrypted</span>
+      <span class="footer__eof" aria-hidden="true">[ EOF ]</span>
+      <a class="footer__top-link" href="#top">cd ~ <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+
+  <button class="to-top" id="to-top" type="button" aria-label="返回顶部" title="回到顶部">↑</button>
+
+  
+<script src="/js/matrix.js"></script>
+
+
+<script src="/js/main.js"></script>
+
+
+</body>
+</html>
